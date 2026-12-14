@@ -861,9 +861,24 @@ const DISCIPLINES_DATA = {
                 iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l7 8-7 8h12"/></svg>',
                 badgeClass: "q-badge-formula",
                 desc: "Экономические уравнения и формулы"
+            },
+            {
+                id: "coursework",
+                label: "Защита КР",
+                pluralName: "задач защиты КР",
+                iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+                badgeClass: "q-badge-coursework",
+                desc: "10 задач защиты курсовой: разбор, формулы и тест"
             }
         ],
         getTagForQuestion(q) {
+            if (q && q.tag === "coursework") {
+                return {
+                    id: "coursework",
+                    label: "Защита КР",
+                    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+                };
+            }
             if (!q || !q.text) return { id: "question", label: "Теория", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' };
             const t = q.text.toLowerCase();
             const isFormula = t.includes("рассчитывается") || 

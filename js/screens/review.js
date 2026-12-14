@@ -43,5 +43,6 @@ function renderTestReview() {
         html += `</div></div>`;
     });
     container.innerHTML = html;
+    if (typeof renderMath === "function") renderMath(container);
 }
 // [НАСТРОЙКА КОНТРОЛЬНОЙ] Логика плажки выбора вопросов и таймера

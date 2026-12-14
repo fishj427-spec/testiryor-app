@@ -112,6 +112,73 @@ function renderAllQuestions(filter = "") {
     if (query) { 
         questions = questions.filter(q => q.text.toLowerCase().includes(query) || q.options.some(a => a.toLowerCase().includes(query))); 
     }
+    if (currentQuestionTag === "coursework" && typeof COURSEWORK_TASKS !== "undefined" && Array.isArray(COURSEWORK_TASKS)) {
+        let tasks = COURSEWORK_TASKS;
+        if (query) {
+            tasks = tasks.filter(t =>
+                t.title.toLowerCase().includes(query) ||
+                t.condition.toLowerCase().includes(query) ||
+                t.answer.toLowerCase().includes(query) ||
+                t.given.some(g => g.toLowerCase().includes(query)) ||
+                t.solutionSteps.some(s => s.toLowerCase().includes(query))
+            );
+        }
+        countEl.textContent = `Задач защиты КР: ${tasks.length} из ${COURSEWORK_TASKS.length}`;
+        let cwHtml = `
+        <div class="cw-summary-card">
+            <div class="cw-summary-header">
+                <span class="q-type-badge q-badge-coursework">Защита КР · Сводка</span>
+                <h3>Список верных ответов (основная формула и ответ)</h3>
+            </div>
+            <div class="cw-summary-list">`;
+        COURSEWORK_TASKS.forEach(t => {
+            cwHtml += `
+                <div class="cw-summary-item">
+                    <div class="cw-summary-title"><strong>Задача ${t.num}.</strong> ${t.title}</div>
+                    <div class="cw-summary-formula">${t.mainFormula}</div>
+                    <div class="cw-summary-answer">Ответ: <strong>${t.answer}</strong></div>
+                </div>`;
+        });
+        cwHtml += `</div></div>`;
+
+        tasks.forEach(t => {
+            cwHtml += `
+            <div class="cw-task-card">
+                <div class="cw-task-header">
+                    <span class="q-num-text">${t.num}</span>
+                    <div class="cw-task-title">${t.title}</div>
+                    <span class="q-type-badge q-badge-coursework">Защита КР</span>
+                </div>
+                <div class="cw-block">
+                    <div class="cw-block-label">Условие задачи</div>
+                    <div class="cw-block-body">${t.condition}</div>
+                </div>
+                <div class="cw-block">
+                    <div class="cw-block-label">Дано</div>
+                    <ul class="cw-given-list">${t.given.map(g => `<li>${g}</li>`).join("")}</ul>
+                </div>
+                <div class="cw-block">
+                    <div class="cw-block-label">Основная формула</div>
+                    <div class="cw-formula-box">${t.mainFormula}</div>
+                </div>
+                <div class="cw-block">
+                    <div class="cw-block-label">Процесс решения</div>
+                    <div class="cw-solution-steps">${t.solutionSteps.map(s => `<div class="cw-step">${s}</div>`).join("")}</div>
+                </div>
+                <div class="cw-block cw-block-answer">
+                    <div class="cw-block-label">Верный ответ</div>
+                    <div class="cw-answer-box">
+                        <div class="cw-answer-formula">${t.mainFormula}</div>
+                        <div class="cw-answer-value">${t.answer}</div>
+                    </div>
+                </div>
+            </div>`;
+        });
+        container.innerHTML = cwHtml || '<div class="no-data"><h3>Ничего не найдено</h3><p>Попробуйте изменить поисковый запрос</p></div>';
+        if (typeof renderMath === "function") renderMath(container);
+        return;
+    }
+
     const tags = getActiveTagFilters();
     const activeTagMeta = tags.find(t => t.id === currentQuestionTag);
     const tagPlural = activeTagMeta ? (activeTagMeta.pluralName || activeTagMeta.label) : "";
@@ -144,6 +211,7 @@ function renderAllQuestions(filter = "") {
         html += `</div></div>`;
     });
     container.innerHTML = html || '<div class="no-data"><h3>Ничего не найдено</h3><p>Попробуйте изменить поисковый запрос или выбрать другой тег</p></div>';
+    if (typeof renderMath === "function") renderMath(container);
 }
 function filterQuestions() { 
     renderAllQuestions(document.getElementById("search-input").value); 

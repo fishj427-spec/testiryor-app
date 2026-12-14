@@ -140,7 +140,8 @@ function loadQuestion() {
             });
         }
     } 
-    updateNavButtons(); 
+    updateNavButtons();
+    if (typeof renderMath === "function") renderMath(document.getElementById("screen-quiz"));
 }
 function hasAnswer() { const saved = state.userAnswers[state.currentQuestionIndex]; if (saved === undefined || saved === null) return false; if (Array.isArray(saved)) return saved.length > 0; return true; }
 function toggleAnswer(btn, origIdx) {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quizapp-v1';
+const CACHE_NAME = 'quizapp-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
