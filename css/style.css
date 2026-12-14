@@ -2506,3 +2506,42 @@
     overflow-x: auto;
     overflow-y: hidden;
 }
+
+/* === КАРТОЧКА ЗАЩИТЫ КР НА ГЛАВНОМ ЭКРАНЕ И ФИКС ПЕРЕПОЛНЕНИЯ ФОРМУЛ === */
+.icon-box-coursework {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+}
+.badge-coursework {
+    background: rgba(245, 158, 11, 0.16);
+    color: #F59E0B;
+}
+.answer-btn {
+    overflow: hidden;
+}
+.answer-btn > span:last-child {
+    min-width: 0;
+    flex: 1;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+.answer-btn .katex-display {
+    margin: 2px 0 !important;
+    text-align: left !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+}
+.answer-btn .katex {
+    font-size: 0.9em;
+}
+.question-list-answer {
+    overflow-x: auto;
+    max-width: 100%;
+}
+.question-list-answer .katex-display {
+    margin: 2px 0 !important;
+    text-align: left !important;
+}

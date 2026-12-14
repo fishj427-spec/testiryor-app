@@ -145,6 +145,22 @@ function onQuestionsCardClick() {
     }
     navigateTo('screen-questions');
 }
+function openCourseworkTasks() {
+    if (localStorage.getItem("quiz_discipline_chosen") !== "true") {
+        openWelcomeDisciplineModal();
+        return;
+    }
+    if (typeof getActiveDisciplineId === "function" && getActiveDisciplineId() !== "economics") {
+        if (typeof setActiveDiscipline === "function") setActiveDiscipline("economics");
+    }
+    if (typeof currentQuestionTag !== "undefined") {
+        currentQuestionTag = "coursework";
+    }
+    navigateTo("screen-questions");
+    if (typeof renderAllQuestions === "function") {
+        renderAllQuestions();
+    }
+}
 
 if (typeof window !== "undefined") {
     window.renderDisciplines = renderDisciplines;
